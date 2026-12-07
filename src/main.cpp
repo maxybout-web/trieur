@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "rgb_lcd.h"
+#include "ESP32Encoder.h"
 
 const int potPin = 33;
 const int pwmPin = 27;
@@ -12,7 +13,13 @@ int pot = 0;
 int rapCyc = 0;
 int sens = 0;
 int Bp2 = 0;
+
+ESP32Encoder encoder;
+
 void setup() {
+  
+  // Active les résistances de tirage internes (pull-up)
+  ESP32Encoder::useInternalWeakPullResistors = puType::up;
   // Initialise la liaison avec le terminal
   Serial.begin(115200);
   pinMode(SensPin, OUTPUT); // Configure la broche SensPin en sortie
@@ -39,7 +46,7 @@ void loop() {
     }
 
     ledcWrite(pwmPin, rapCyc); // Initialise le PWM à 25%
-    //Serial.printf("bp2 :  %d \n", Bp2); // Affiche la valeur du bouton sur le terminal
+    Serial.printf("encoder :  %d \n", encoder.getCount()); // Affiche la valeur de l'encodeur sur le terminal
     pot = analogRead(potPin); // Lit la valeur du potentiomètre
     lcd.setCursor(0, 1); // Positionne le curseur sur la deuxième ligne de l'écran LCD
     lcd.printf("pot : %4d", pot);// Affiche la valeur du potentiomètre sur l'écran LCD
