@@ -41,8 +41,8 @@ void setup() {
 
 void loop() {
 
-    newPosition = encoder.getCount();
-    Serial.println(newPosition);
+    newPosition = encoder.getCount()/2; // Lit la valeur de l'encodeur et divise par 2 pour obtenir la position réelle
+    Serial.printf("encoder :  %d \n", newPosition); // Affiche la valeur de l'encodeur sur le terminal
     rapCyc = pot/4; // Calcule le rapport cyclique en fonction de la valeur du potentiomètre
     Bp2 = digitalRead(Bp2Pin); // Lit l'état du bouton Bp2
     if (Bp2 == 0) { // Si le bouton Bp2 est appuyé
@@ -56,7 +56,6 @@ void loop() {
     }
 
     ledcWrite(pwmPin, rapCyc); // Initialise le PWM à 25%
-    Serial.printf("encoder :  %d \n", encoder.getCount()); // Affiche la valeur de l'encodeur sur le terminal
     pot = analogRead(potPin); // Lit la valeur du potentiomètre
     lcd.setCursor(0, 1); // Positionne le curseur sur la deuxième ligne de l'écran LCD
     lcd.printf("pot : %4d", pot);// Affiche la valeur du potentiomètre sur l'écran LCD
