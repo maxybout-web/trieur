@@ -6,6 +6,9 @@ const int potPin = 33;
 const int pwmPin = 27;
 const int SensPin = 26;
 const int Bp2Pin = 0;
+const int EncoderPinA = 23;
+const int EncoderPinB = 19;
+
 
 rgb_lcd lcd;
 
@@ -15,12 +18,16 @@ int sens = 0;
 int Bp2 = 0;
 
 ESP32Encoder encoder;
+long newPosition = 0;
 
 void setup() {
   
   // Active les résistances de tirage internes (pull-up)
   ESP32Encoder::useInternalWeakPullResistors = puType::up;
+
   // Initialise la liaison avec le terminal
+  encoder.attachFullQuad ( EncoderPinA, EncoderPinB );
+  encoder.setCount ( 0 );
   Serial.begin(115200);
   pinMode(SensPin, OUTPUT); // Configure la broche SensPin en sortie
   // Initialise l'écran LCD
@@ -33,6 +40,9 @@ void setup() {
 }
 
 void loop() {
+
+    newPosition = encoder.getCount();
+    Serial.println(newPosition);
     rapCyc = pot/4; // Calcule le rapport cyclique en fonction de la valeur du potentiomètre
     Bp2 = digitalRead(Bp2Pin); // Lit l'état du bouton Bp2
     if (Bp2 == 0) { // Si le bouton Bp2 est appuyé
